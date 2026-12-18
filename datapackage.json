@@ -67,6 +67,11 @@
             "description": "Flu season, from MMWR week 40 (early October) to week 39 of the next year."
           },
           {
+            "name": "season_start",
+            "type": "year",
+            "description": "Year the season starts (2025 for 2025-26)."
+          },
+          {
             "name": "peak_weighted_ili_pct",
             "type": "number",
             "description": "Highest weekly weighted share of outpatient visits for influenza-like illness that season, percent."
@@ -169,10 +174,9 @@
       "spec": {
         "height": 360,
         "marginLeft": 48,
-        "marginBottom": 56,
         "x": {
-          "label": null,
-          "tickRotate": -45
+          "label": "Season starting in",
+          "tickFormat": "d"
         },
         "y": {
           "grid": true,
@@ -185,7 +189,7 @@
         "marks": [
           {
             "type": "barY",
-            "x": "season",
+            "x": "season_start",
             "y": "peak_weighted_ili_pct",
             "fill": "#111827",
             "tip": true

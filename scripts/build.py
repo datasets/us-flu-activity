@@ -49,8 +49,8 @@ for r in nat:
         s["peak"] = r
 with open(os.path.join(D, "seasons.csv"), "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
-    w.writerow(["season", "peak_weighted_ili_pct", "peak_week_start", "peak_epiweek", "weeks_reported", "complete"])
+    w.writerow(["season", "season_start", "peak_weighted_ili_pct", "peak_week_start", "peak_epiweek", "weeks_reported", "complete"])
     for k, s in sorted(seasons.items()):
         end = (int(k[:4]) + 1) * 100 + 39
-        w.writerow([k, s["peak"]["weighted_ili_pct"], s["peak"]["week_start"], s["peak"]["epiweek"], s["weeks"], "true" if latest >= end else "false"])
+        w.writerow([k, int(k[:4]), s["peak"]["weighted_ili_pct"], s["peak"]["week_start"], s["peak"]["epiweek"], s["weeks"], "true" if latest >= end else "false"])
 print(len(rows), "rows;", len(seasons), "seasons; latest", latest)
