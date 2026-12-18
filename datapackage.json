@@ -1,7 +1,7 @@
 {
   "name": "us-flu-activity",
   "title": "US Flu Activity: Weekly Influenza-Like Illness Since 1997",
-  "description": "The last two US flu seasons had the highest peaks in records going back to 1997: flu-like illness reached 8.3% of doctor visits in the week of 21 December 2025 and 7.8% in February 2025, above the 2009 pandemic's 7.7%. Weekly share of outpatient visits for influenza-like illness, national and for the ten HHS regions, since the 1997-98 season, from CDC's ILINet. Updated weekly.",
+  "description": "The last two US flu seasons had the highest peaks in CDC's outpatient series since 1997, though the measure has changed: flu-like illness reached 8.3% of doctor visits in the week of 21 December 2025 and 7.8% in February 2025, above the 2009 pandemic's 7.7%. Weekly share of outpatient visits for influenza-like illness, national and for the ten HHS regions, since the 1997-98 season, from CDC's ILINet. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -19,8 +19,8 @@
   "licenses": [
     {
       "name": "US-PD",
-      "title": "CDC surveillance data, a work of the US federal government: public domain in the United States under 17 U.S.C. 105 (Delphi lists FluView as publicly accessible US government data)",
-      "path": "https://cmu-delphi.github.io/delphi-epidata/api/fluview.html"
+      "title": "CDC surveillance data, a work of the US federal government: public domain in the United States under 17 U.S.C. 105",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105"
     }
   ],
   "sources": [
@@ -29,8 +29,8 @@
       "path": "https://www.cdc.gov/fluview/"
     },
     {
-      "title": "Delphi Epidata API (Carnegie Mellon University), fluview endpoint: the CDC ILINet numbers as published each week",
-      "path": "https://api.delphi.cmu.edu/epidata/fluview/"
+      "title": "CDC FluView Interactive download service (ILINet, national and HHS regions)",
+      "path": "https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html"
     }
   ],
   "upkeep": {
@@ -150,11 +150,6 @@
             "name": "providers",
             "type": "integer",
             "description": "Healthcare providers reporting that week."
-          },
-          {
-            "name": "release_date",
-            "type": "date",
-            "description": "Date of the FluView release this value comes from (recent weeks are revised as late reports arrive)."
           }
         ],
         "primaryKey": [
@@ -167,8 +162,8 @@
   "views": [
     {
       "name": "season-peaks",
-      "title": "The last two US flu seasons had the highest peaks since records began in 1997",
-      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to 2025-26.",
+      "title": "The last two US flu seasons had the highest peaks in CDC's series since 1997",
+      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to date (the last season is still under way). The 2008-09 peak is the September 2009 pandemic wave. Since 2021-22 diagnosed COVID-19 and other known causes also count.",
       "resourceName": "seasons",
       "specType": "plot",
       "spec": {
@@ -193,13 +188,7 @@
             "x": "season",
             "y": "peak_weighted_ili_pct",
             "fill": "#111827",
-            "tip": true,
-            "filter": [
-              {
-                "field": "complete",
-                "eq": true
-              }
-            ]
+            "tip": true
           }
         ]
       }
