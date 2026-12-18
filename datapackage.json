@@ -1,0 +1,208 @@
+{
+  "name": "us-flu-activity",
+  "title": "US Flu Activity: Weekly Influenza-Like Illness Since 1997",
+  "description": "The last two US flu seasons had the highest peaks in records going back to 1997: flu-like illness reached 8.3% of doctor visits in the week of 21 December 2025 and 7.8% in February 2025, above the 2009 pandemic's 7.7%. Weekly share of outpatient visits for influenza-like illness, national and for the ten HHS regions, since the 1997-98 season, from CDC's ILINet. Updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "US flu activity",
+    "influenza-like illness",
+    "ILINet",
+    "CDC FluView",
+    "flu season peak",
+    "worst flu season",
+    "weekly flu data",
+    "flu by HHS region",
+    "doctor visits for flu",
+    "flu season 2025-26"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "CDC surveillance data, a work of the US federal government: public domain in the United States under 17 U.S.C. 105 (Delphi lists FluView as publicly accessible US government data)",
+      "path": "https://cmu-delphi.github.io/delphi-epidata/api/fluview.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC, U.S. Outpatient Influenza-like Illness Surveillance Network (ILINet), FluView",
+      "path": "https://www.cdc.gov/fluview/"
+    },
+    {
+      "title": "Delphi Epidata API (Carnegie Mellon University), fluview endpoint: the CDC ILINet numbers as published each week",
+      "path": "https://api.delphi.cmu.edu/epidata/fluview/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 30,
+    "gate": {
+      "resources": {
+        "weekly": {
+          "key": [
+            "region",
+            "epiweek"
+          ],
+          "dateField": "week_start",
+          "minRows": 15000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "seasons",
+      "path": "data/seasons.csv",
+      "title": "National flu season peaks, 1997-98 to date",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Flu season, from MMWR week 40 (early October) to week 39 of the next year."
+          },
+          {
+            "name": "peak_weighted_ili_pct",
+            "type": "number",
+            "description": "Highest weekly weighted share of outpatient visits for influenza-like illness that season, percent."
+          },
+          {
+            "name": "peak_week_start",
+            "type": "date",
+            "description": "Sunday starting the peak week."
+          },
+          {
+            "name": "peak_epiweek",
+            "type": "integer",
+            "description": "Peak week as year and MMWR week (YYYYWW)."
+          },
+          {
+            "name": "weeks_reported",
+            "type": "integer",
+            "description": "Weeks with data that season (only October to May until the 2002-03 season)."
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "False for the season in progress."
+          }
+        ],
+        "primaryKey": [
+          "season"
+        ]
+      }
+    },
+    {
+      "name": "weekly",
+      "path": "data/weekly.csv",
+      "title": "Weekly influenza-like illness, national and HHS regions",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "National, or one of the ten HHS regions."
+          },
+          {
+            "name": "epiweek",
+            "type": "integer",
+            "description": "Year and MMWR week (YYYYWW)."
+          },
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Sunday starting the MMWR week."
+          },
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Flu season (week 40 to week 39)."
+          },
+          {
+            "name": "weighted_ili_pct",
+            "type": "number",
+            "description": "Percent of outpatient visits for influenza-like illness, weighted by state population (CDC's headline measure)."
+          },
+          {
+            "name": "ili_pct",
+            "type": "number",
+            "description": "Unweighted percent of outpatient visits for influenza-like illness."
+          },
+          {
+            "name": "ili_visits",
+            "type": "integer",
+            "description": "Visits for influenza-like illness reported that week."
+          },
+          {
+            "name": "patients",
+            "type": "integer",
+            "description": "All patient visits reported that week."
+          },
+          {
+            "name": "providers",
+            "type": "integer",
+            "description": "Healthcare providers reporting that week."
+          },
+          {
+            "name": "release_date",
+            "type": "date",
+            "description": "Date of the FluView release this value comes from (recent weeks are revised as late reports arrive)."
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "epiweek"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "season-peaks",
+      "title": "The last two US flu seasons had the highest peaks since records began in 1997",
+      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to 2025-26.",
+      "resourceName": "seasons",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 48,
+        "marginBottom": 56,
+        "x": {
+          "label": null,
+          "tickRotate": -45
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            9
+          ],
+          "label": "Peak share of visits for flu-like illness (%)"
+        },
+        "marks": [
+          {
+            "type": "barY",
+            "x": "season",
+            "y": "peak_weighted_ili_pct",
+            "fill": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "complete",
+                "eq": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
