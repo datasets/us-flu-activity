@@ -176,7 +176,8 @@
         "marginLeft": 48,
         "x": {
           "label": "Season starting in",
-          "tickFormat": "d"
+          "tickFormat": "d",
+          "tickRotate": -90
         },
         "y": {
           "grid": true,
