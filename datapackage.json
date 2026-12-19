@@ -168,7 +168,7 @@
     {
       "name": "season-peaks",
       "title": "The last two US flu seasons had the highest peaks in CDC's series since 1997",
-      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to date (the last season is still under way). The 2008-09 peak is the September 2009 pandemic wave. Since 2021-22 diagnosed COVID-19 and other known causes also count.",
+      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to date, each season labelled by the year it starts (the last season is still under way). The 2008-09 peak is the September 2009 pandemic wave. Since 2021-22 diagnosed COVID-19 and other known causes also count.",
       "resourceName": "seasons",
       "specType": "plot",
       "spec": {
@@ -192,7 +192,7 @@
           "label": "Peak share of visits for flu-like illness (%)"
         },
         "y": {
-          "label": "Season starting in",
+          "label": null,
           "tickFormat": "d"
         }
       }
