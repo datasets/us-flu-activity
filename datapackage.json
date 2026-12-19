@@ -168,23 +168,15 @@
     {
       "name": "season-peaks",
       "title": "The last two US flu seasons had the highest peaks in CDC's series since 1997",
-      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to date (the last season is still under way). The 2008-09 peak is the September 2009 pandemic wave. Since 2021-22 diagnosed COVID-19 and other known causes also count.",
+      "description": "Peak weekly share of doctor visits for influenza-like illness in each flu season, national, 1997-98 to date, labelled by the winter they start (the last season is still under way). The 2008-09 peak is the September 2009 pandemic wave. Since 2021-22 diagnosed COVID-19 and other known causes also count.",
       "resourceName": "seasons",
       "specType": "plot",
       "spec": {
         "height": 360,
         "marginLeft": 48,
         "x": {
-          "label": "Season starting in",
-          "tickFormat": "d",
-          "ticks": [
-            1997,
-            2002,
-            2007,
-            2012,
-            2017,
-            2022
-          ]
+          "axis": null,
+          "label": null
         },
         "y": {
           "grid": true,
@@ -201,8 +193,50 @@
             "y": "peak_weighted_ili_pct",
             "fill": "#111827",
             "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": 1997,
+                "y": 0,
+                "t": "1997-98"
+              },
+              {
+                "x": 2002,
+                "y": 0,
+                "t": "2002-03"
+              },
+              {
+                "x": 2007,
+                "y": 0,
+                "t": "2007-08"
+              },
+              {
+                "x": 2012,
+                "y": 0,
+                "t": "2012-13"
+              },
+              {
+                "x": 2017,
+                "y": 0,
+                "t": "2017-18"
+              },
+              {
+                "x": 2022,
+                "y": 0,
+                "t": "2022-23"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "t",
+            "dy": 16,
+            "fontSize": 11,
+            "textAnchor": "middle"
           }
-        ]
+        ],
+        "marginBottom": 44
       }
     }
   ]
