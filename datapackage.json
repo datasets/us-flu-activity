@@ -172,13 +172,18 @@
       "resourceName": "seasons",
       "specType": "plot",
       "spec": {
-        "height": 360,
+        "height": 620,
         "marginLeft": 48,
+        "marks": [
+          {
+            "type": "barX",
+            "x": "peak_weighted_ili_pct",
+            "y": "season_start",
+            "fill": "#111827",
+            "tip": true
+          }
+        ],
         "x": {
-          "label": "Season starting in",
-          "tickFormat": "d"
-        },
-        "y": {
           "grid": true,
           "domain": [
             0,
@@ -186,16 +191,10 @@
           ],
           "label": "Peak share of visits for flu-like illness (%)"
         },
-        "marks": [
-          {
-            "type": "rectY",
-            "x": "season_start",
-            "interval": 1,
-            "y": "peak_weighted_ili_pct",
-            "fill": "#111827",
-            "tip": true
-          }
-        ]
+        "y": {
+          "label": "Season starting in",
+          "tickFormat": "d"
+        }
       }
     }
   ]
