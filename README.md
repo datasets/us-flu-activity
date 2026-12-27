@@ -4,7 +4,7 @@ How bad is this flu season compared with the last 29? This dataset gives the sha
 
 - **The last two winters had the highest peaks in CDC's series since 1997.** Flu-like illness reached 8.3% of outpatient visits in the week of 21 December 2025, and 7.8% in the week of 2 February 2025. Both are above the 2009 swine flu pandemic's peak of 7.7%, the highest before them, though the margin is small and the measure has changed (see Method).
 - **This season started high.** In the week of 6 December 2026 the share was 4.5%, the third highest for that week of the year since 1997, after 2022 (6.9%) and 2003 (5.4%).
-- **The summer floor has risen.** In late summer the share was usually under 1% before 2020, except in the 2009 pandemic (about 2%); from 2021 to 2026 it averaged between 1.2% and 2.1%.
+- **The summer floor is higher than before 2020, but coming down.** In late summer (weeks 31 to 35) the share averaged under 1% every year from 2003 to 2019, except in the 2009 pandemic (about 2%). It averaged 2.1% in 2021 and had come down to 1.2% by 2026.
 
 ## Data
 
